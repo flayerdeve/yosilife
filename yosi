@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yosi Braiter</title>
+  <meta name="description" content="משהו גדול מתקרב… והדבר הקטן שיעשה לך שינוי גדול בדרך שלך – בדרך. הצטרפו לקבוצת הוואטסאפ לקבלת עדכונים ראשונים." />
+  <meta property="og:title" content="משהו גדול מתקרב" />
+  <meta property="og:description" content="הדבר הקטן שיעשה לך שינוי גדול בדרך שלך – בדרך." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <style>
+    :root {
+      --bg:#0b0b0d;          /* שחור עמוק */
+      --ink:#eaeaea;         /* לבן רך */
+      --muted:#b8b8c0;       /* אפור עדין */
+      --gold:#d4a94f;        /* זהב אלגנטי */
+      --gold-2:#f0d38a;      /* זהב בהיר להיילייט */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Heebo", "Assistant", Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 800px at 70% 20%, #141419 0%, rgba(20,20,25,0.6) 40%, transparent 70%),
+                  radial-gradient(900px 700px at 20% 80%, #0f0f13 0%, rgba(15,15,19,0.6) 45%, transparent 75%),
+                  linear-gradient(180deg, #0c0c10 0%, #0b0b0d 60%, #0a0a0c 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    /* שכבת גריין עדינה לטקסטורה יוקרתית */
+    body::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.035"/></svg>');
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 40px);
+    }
+
+    .card {
+      width: min(920px, 96vw);
+      border-radius: 28px;
+      padding: clamp(24px, 6vw, 64px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter: blur(2px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      letter-spacing: 0.3em;
+      font-size: clamp(10px, 1.6vw, 12px);
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-bottom: clamp(12px, 1.8vw, 18px);
+    }
+
+    h1, h2 { margin: 0; }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(26px, 4.2vw, 46px);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: clamp(14px, 2vw, 22px);
+      background: linear-gradient(90deg, var(--ink), #f6f6f6);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-weight: 600;
+      font-size: clamp(18px, 2.6vw, 26px);
+      line-height: 1.5;
+      color: #dfe1e6;
+      opacity: 0.9;
+      margin-bottom: clamp(22px, 3.2vw, 32px);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      margin: clamp(16px, 2.4vw, 24px) 0;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: clamp(14px, 2vw, 18px);
+      color: #0a0a0c;
+      text-decoration: none;
+      background: linear-gradient(180deg, var(--gold-2), var(--gold));
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 10px 25px rgba(212,169,79,0.25), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 16px 34px rgba(212,169,79,0.35); filter: saturate(1.05); }
+    .cta:active { transform: translateY(0); }
+
+    .cta .dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: currentColor;
+    }
+
+    .subnote {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: .9;
+    }
+
+    footer {
+      position: fixed; inset-inline: 0; bottom: 10px;
+      text-align: center; font-size: 12px; color: #a9acb6; opacity: .75;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" aria-labelledby="headline-1">
+      <span class="eyebrow" aria-hidden="true">Yosi Braiter</span>
+
+      <h1 id="headline-1">משהו גדול מתקרב… ואתה לא רוצה להישאר מאחור.</h1>
+
+      <div class="divider" role="presentation"></div>
+
+      <h2>הדבר הקטן שיעשה לך שינוי גדול בדרך שלך – בדרך.</h2>
+
+      <!-- קישור לקבוצת הוואטסאפ: החלף את ה-URL בקישור האמיתי שלך -->
+      <a class="cta" href="https://chat.whatsapp.com/XXXXXXXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="הצטרף עכשיו לקבוצת הוואטסאפ">
+        <span class="dot" aria-hidden="true"></span>
+        לקבוצת הוואטסאפ 🡰
+      </a>
+
+      <div class="subnote">עדכונים שוטפים בקבוצת הוואצפ.</div>
+    </main>
+  </div>
+
+  <footer>
+    © <span id="y"></span> – Yosi Braiter / Coming soon
+  </footer>
+
+  <script>
+    // עדכון שנה אוטומטית
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
